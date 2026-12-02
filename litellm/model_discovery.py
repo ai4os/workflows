@@ -122,7 +122,7 @@ for provider_name in PROVIDER_NAMES:
                 "input_cost_per_token": INPUT_COST,
                 "output_cost_per_token": OUTPUT_COST,
             },
-            "model_info": {},
+            "model_info": {"mode": "embedding"} if "embedding" in model_id.lower() else {},
             "provider": "litellm_proxy",
         }
         add_resp = requests.post(
